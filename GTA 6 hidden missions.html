@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>GTA 6 hidden missions</title>
+<style>
+:root{color-scheme:light dark;--bg:#F1F5F4;--card:#fff;--ink:#14212A;--mut:#566873;--line:#D5DEDC;--acc:#0B7A85;--accbg:#E3F2F3;--red:#D64545;--amb:#E39A12;--grn:#2E9E5B;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0F171C;--card:#16222A;--ink:#E6EEF1;--mut:#93A5AF;--line:#2A3A44;--acc:#52C2CD;--accbg:#18313A;--red:#EF6B6B;--amb:#F0B440;--grn:#4FC67F}}
+:root[data-theme="dark"]{--bg:#0F171C;--card:#16222A;--ink:#E6EEF1;--mut:#93A5AF;--line:#2A3A44;--acc:#52C2CD;--accbg:#18313A;--red:#EF6B6B;--amb:#F0B440;--grn:#4FC67F}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Avenir Next","Segoe UI",system-ui,sans-serif}
+main{max-width:1040px;margin:0 auto;padding:24px 16px 40px}
+h1{font-size:28px;line-height:1.15;margin:0 0 8px;font-weight:650}
+.lede{margin:0;color:var(--mut);max-width:62ch}
+.legend,.bar{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;font-size:14px;color:var(--mut);margin-top:14px}
+.bar{justify-content:space-between;color:var(--ink)}
+.lg{display:flex;gap:7px;align-items:center}
+h2{font-size:19px;font-weight:600;margin:30px 0 12px}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 10px 12px}
+.card header{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin:0 6px 6px}
+h3{font-size:17px;font-weight:600;margin:0;line-height:1.3}
+.when{flex:none;font-size:12px;color:var(--acc);background:var(--accbg);padding:2px 9px;border-radius:999px;white-space:nowrap}
+.flow{list-style:none;margin:0;padding:0}
+.flow li{position:relative}
+.flow li:not(:last-child)::after{content:"";position:absolute;left:12px;top:26px;bottom:-12px;width:2px;background:var(--line)}
+.n{display:flex;gap:10px;width:100%;text-align:left;background:none;border:0;padding:8px 6px;border-radius:8px;color:inherit;font:inherit;font-size:15px;line-height:1.4;cursor:pointer}
+.n:hover{background:var(--accbg)}
+.n:focus-visible,.rs:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+.st{color:var(--acc);font-weight:600}
+.dot{flex:none;position:relative;width:14px;height:14px;margin-top:4px;border-radius:50%;background:var(--red)}
+[data-s="1"] .dot{background:var(--amb)}
+[data-s="2"] .dot{background:var(--grn)}
+[data-s="2"] .dot::after{content:"";position:absolute;left:4px;top:1px;width:4px;height:8px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.lg .dot{margin:0}
+.rw{margin:6px 6px 0;padding-top:8px;border-top:1px solid var(--line);font-size:13px;color:var(--mut)}
+.rs{font:inherit;font-size:13px;color:var(--ink);background:none;border:1px solid var(--line);border-radius:8px;padding:4px 12px;cursor:pointer}
+.rs:hover{background:var(--accbg)}
+footer{margin-top:32px;font-size:13px;color:var(--mut);max-width:70ch}
+</style>
+</head>
+<body>
+<main>
+<h1>GTA 6 hidden missions</h1>
+<p class="lede">Every optional questline you have to trigger yourself: flyers, posters, odd locations, night-only events. Tap a step to cycle its dot.</p>
+<div class="legend">
+<span class="lg" data-s="0"><i class="dot"></i>Not unlocked or not done</span>
+<span class="lg" data-s="1"><i class="dot"></i>Have it, not finished</span>
+<span class="lg" data-s="2"><i class="dot"></i>Done</span>
+</div>
+<div class="bar"><span id="pc"></span><button type="button" class="rs" id="rs">Reset progress</button></div>
+<div id="root"></div>
+<footer>Built from KeenGamer, VGC, GamesRadar, Red Bull, and VICE guides as of November 28, 2026, nine days after launch. New hidden missions are still turning up. Left out: errands the story hands you (Shirley, Cal, Moses, Bret, Billy, Yago, Andy, Pete, Wyman, and so on) and Easter eggs that aren’t missions.</footer>
+</main>
+<script>
+const G=[
+{h:"Read or scan something",c:[
+{id:"kirk",n:"Kirk: Skunk Ape",w:"Starts Ch. 1",t:"Read Kirk’s Skunk Ape flyer (Rusty Anchor noticeboard in Key Lento, or Skeeter’s in Hamlet), then call him at night",s:["Search for the Skunk Ape","Search for Tree Effigies (text)","Help Kirk Find Mr. Mangrove (Lucia, night, Ch. 2+)"],r:"Mister Mangrove Laird 350 rifle, up to $10,000"},
+{id:"kyle",n:"Kyle McKittrick: crop duster",w:"Ch. 2",t:"Read the pilot-wanted flyer outside the Starlet Motel reception",s:["Check Out McKittrick Farm","Collect Chemicals for Kyle (call or text, about a day later)","Buddy? Check on Kyle (text, around mid Ch. 3)"],r:"$400, then $1,000 and a permanent Stamina boost, then $5,000 if you help the police"},
+{id:"miss",n:"Missing Persons",w:"Ch. 2+",t:"Examine a Missing Persons poster (motel reception, or the 24/7 store in Port Gellhorn)",s:["Find the hidden entrance to the warehouse opposite Moses’s garage","Photograph the 3 clues, then find and report all 3 victims","Return when the tip line invites you back"],r:"No cash reward"},
+{id:"flush",n:"No Flushers: The Final Flush",w:"Any chapter",t:"Scan a No Flushers poster or QR code (bathroom at Corsair Key, near the start) and reply TRUTH",s:["Meet Dr. Merle at Frank’s Waffles, Tequesta","The Final Flush (sewage plant puzzle)"],r:"Permanent Stamina boost"},
+{id:"node",n:"No Flushers: Andrew Node’s garage",w:"Vice City",t:"Scan the blue toilet graffiti in South Ocean Beach with the Waink app",s:["Scan all 10 graffiti nodes in order","Follow the group chat to the locked garage","Read the emails, then raid Node’s mansion on Starfish Island"],r:"Andrew Node’s Truffade Thrax"},
+{id:"papa",n:"Papa Audacity: stunt show",w:"Ch. 3",t:"Read his flyer on your Vice City apartment noticeboard, then find the show near Ocean Beach",s:["The Unknown Stuntman","More stunt challenges around the city"],r:"Cash"}
+]},
+{h:"Find a person or place",c:[
+{id:"pres",n:"President’s Bunker",w:"Vice City",t:"Talk to Jose Bermudez at the Friends of Freedom memorial, Downtown (pick “What really happened?” then “Russo?”)",s:["Check Jose’s apartment in Little Cuba","Sharktooth Island bunker","IAA black site near Big Pine, then the hangar","Brainwashing room in the second bunker"],r:"Tank, Cold War 556 rifle, Russo’s 1922 pistol, Brainwasher 1922 pistol, permanent Focus boost"},
+{id:"fred",n:"Freddie’s Bunker",w:"Any chapter",t:"Find the compound on Lake Leonida’s north shore and climb the water tower to get in",s:["Reach the bunker door","Freddie texts a rematch: break in again","Choose to stay or leave"],r:"Hurricanes, plus $6,250 (leave) or a Benefactor Dubsta (stay)"},
+{id:"dodo",n:"Dodos Rising: animal rights",w:"Ch. 3",t:"Find the activists at Vice City Oceanarium (Catalan Key) or the lab south of the airport",s:["Sisters of the Sea and Bring Out the Chimp (either order)","Twin Flames","Dodo, Rise!"],r:"$5,000 (only one guide covers this so far)"},
+{id:"hell",n:"Circles of Hell",w:"Ch. 2+, night",t:"Between 10 PM and 4 AM, enter the red-lit garage marked “Welcome to Hellhole” in North Port Gellhorn and talk to the people inside",s:["Fight through to Satan"],r:"Permanent Health boost, Hellspawn Comshot 12, shirt, tattoo"},
+{id:"igu",n:"Iguana shooting",w:"Near the UFO spot",t:"Follow the gunfire by the road construction site and pick up the Duke 556 rifle on the barrel",s:["Practice round","$250 wager: shoot the iguanas"],r:"Permanent Focus boost, $250"},
+{id:"trip",n:"Trippy obstacle course",w:"Lake Tallaloko",t:"In the logging yard north of Milliport, enter the yellow shipping crate and use the strange box",s:["Crate-and-log obstacle course"],r:"Permanent Stamina boost, tattoo"}
+]},
+{h:"Right place, right time",c:[
+{id:"ufo",n:"Alien Dreams (UFO)",w:"Ch. 2+, night",t:"At night, stop at the abandoned car with flashing lights on the quiet roads east of Port Gellhorn and follow the clothes trail",s:["UFO encounter, then sleep","Solve the dream puzzles","Rescue the alien (secret facility south of Hamlet)"],r:"Permanent Health, Stamina, and Focus boosts"},
+{id:"ghost",n:"Lighthouse ghosts",w:"After 10 PM",t:"Visit the lighthouse on Little Hardin Island after 10 PM",s:["Watch the argument, then investigate (photo and journal)","Find the Ghost Ship"],r:"Cursed Knife"},
+{id:"capri",n:"Capri police secret",w:"Any time",t:"In Capri’s central plaza, provoke the police and surrender without breaking the arrest",s:["Escape the holding facility","Grab your gear from the police car"],r:"CPD Moreland 850 shotgun"}
+]}
+];
+const NM=["Not unlocked or not done","Have it, not finished","Done"];
+let S={};
+try{S=JSON.parse(localStorage.getItem("gta6hm")||"{}")||{}}catch(e){S={}}
+const save=()=>{try{localStorage.setItem("gta6hm",JSON.stringify(S))}catch(e){}};
+const root=document.getElementById("root"),pc=document.getElementById("pc");
+let TOT=0;
+function count(){pc.textContent=Object.values(S).filter(v=>v===2).length+" of "+TOT+" steps done"}
+function render(){
+TOT=0;let h="";
+G.forEach(g=>{
+h+="<section><h2>"+g.h+"</h2><div class=\"grid\">";
+g.c.forEach(c=>{
+h+="<article class=\"card\"><header><h3>"+c.n+"</h3><span class=\"when\">"+c.w+"</span></header><ol class=\"flow\">";
+[c.t].concat(c.s).forEach((x,i)=>{
+const k=c.id+":"+i,st=S[k]||0;TOT++;
+h+="<li><button type=\"button\" class=\"n\" data-k=\""+k+"\" data-s=\""+st+"\" aria-label=\""+x+". "+NM[st]+". Tap to change.\"><i class=\"dot\"></i><span>"+(i?"":"<span class=\"st\">Start: </span>")+x+"</span></button></li>";
+});
+h+="</ol><p class=\"rw\">"+c.r+"</p></article>";
+});
+h+="</div></section>";
+});
+root.innerHTML=h;count();
+}
+root.addEventListener("click",e=>{
+const b=e.target.closest(".n");if(!b)return;
+const k=b.dataset.k,s=((S[k]||0)+1)%3;
+if(s)S[k]=s;else delete S[k];
+save();b.dataset.s=s;
+b.setAttribute("aria-label",b.getAttribute("aria-label").replace(/\. (Not unlocked or not done|Have it, not finished|Done)\./,". "+NM[s]+"."));
+count();
+});
+document.getElementById("rs").addEventListener("click",()=>{S={};save();render()});
+render();
+</script>
+</body>
+</html>
